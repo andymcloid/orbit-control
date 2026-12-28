@@ -10,6 +10,7 @@ const wifi = require('./lib/wifi');
 const audio = require('./lib/audio');
 const cdp = require('./lib/cdp');
 const hotkey = require('./lib/hotkey');
+const { createAuth } = require('./lib/auth');
 
 const SETTINGS_PATH = path.join(__dirname, 'settings.json');
 
@@ -173,6 +174,12 @@ async function toggleAdminPanel() {
 
 const app = express();
 const server = http.createServer(app);
+
+// Sign-in, when configured (lib/auth.js). First of all middleware: every route
+// below, /cdp/* and the static files included, is behind it.
+const auth = createAuth();
+app.use(auth.middleware);
+
 // noServer mode: we handle the HTTP `upgrade` event ourselves so we can route
 // /cdp/devtools/* upgrades to the CDP bridge instead of letting WebSocketServer
 // swallow every upgrade.
@@ -181,6 +188,12 @@ const cdpBridgeWss = new WebSocketServer({ noServer: true });
 
 server.on('upgrade', (req, socket, head) => {
   const url = req.url || '';
+  const access = auth.allowUpgrade(req, socket);
+  if (!access) return;
+  if (access.until !== null) {
+    const timer = setTimeout(() => socket.destroy(), access.until - Date.now());
+    socket.on('close', () => clearTimeout(timer));
+  }
   if (url.startsWith('/cdp/devtools/')) {
     if (!readSettings().remoteDebugEnabled) {
       socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');

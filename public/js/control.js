@@ -124,6 +124,14 @@
     }
   }, 3000);
 
+  // A refused websocket doesn't tell the page why. If the session has expired,
+  // reload: the server sends the browser to sign-in and back here.
+  function reconnect() {
+    fetch('/api/settings')
+      .then((r) => { if (r.status === 401) location.reload(); else connect(); })
+      .catch(connect);
+  }
+
   function connect() {
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     ws = new WebSocket(proto + '//' + location.host);
@@ -179,7 +187,7 @@
     ws.onclose = () => {
       statusDot.className = 'status-dot';
       statusText.textContent = 'Server disconnected';
-      setTimeout(connect, 2000);
+      setTimeout(reconnect, 2000);
     };
 
     ws.onerror = () => ws.close();

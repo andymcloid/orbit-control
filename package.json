@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "test": "node --test",
     "dev": "node scripts/dev.js",
     "setup": "bash scripts/setup.sh",
     "ssh": "node scripts/orbit-ssh.js"

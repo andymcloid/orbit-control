@@ -144,6 +144,25 @@ Under cage, the physical display resolution is determined by HDMI EDID (whatever
 }
 ```
 
+### Sign-in (OpenID Connect)
+
+Without configuration the panel is open to anyone who can reach it. To require
+sign-in, register a client at your OpenID Connect provider with the callback
+`https://<public-host>/auth/callback`, then create `/etc/orbit-control/auth.json`
+(root-owned, mode 600, outside the repo) from `auth.example.json` and restart the
+service.
+
+- Only accounts whose email is in `allowedEmailDomains` get in.
+- The provider must support the authorization code flow with PKCE (S256),
+  `client_secret_basic` and ES256.
+- `http://<pi-ip>/` sends you to the public address to sign in, so the panel
+  needs internet from another computer. The kiosk's own screen (Ctrl+Alt+A)
+  and an SSH tunnel to `localhost:80` work without sign-in and without internet.
+- The `/cdp/*` bridge is behind sign-in too. Remote debuggers use the SSH tunnel.
+- If the file exists but is not valid, remote access is closed (503), not open.
+- `/auth/logout` signs out of the panel. A session lasts 12 hours.
+- `ORBIT_AUTH_CONFIG` points to another path.
+
 ## API
 
 | Method | Endpoint | Description |

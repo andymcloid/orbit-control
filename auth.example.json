@@ -1,0 +1,7 @@
+{
+  "issuer": "https://id.example.com",
+  "clientId": "orbit",
+  "clientSecret": "",
+  "origin": "https://orbit.example.com",
+  "allowedEmailDomains": ["example.com"]
+}
