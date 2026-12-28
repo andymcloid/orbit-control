@@ -119,7 +119,9 @@ Plug in a USB keyboard, press **Ctrl+Alt+A** to toggle between the kiosk URL and
 
 ### Display resolution
 
-Under cage, the physical display resolution is determined by HDMI EDID (whatever the screen reports as its preferred mode). The "Display Resolution" dropdown in the control panel sets chromium's reported viewport — useful for forcing a layout — but doesn't change the actual output mode.
+The "Display Resolution" setting in the control panel is the highest resolution sent to the screen. The compositor picks the screen's preferred mode, and `lib/display.js` steps it down within a few seconds when it is above the setting, also when a screen is plugged in later. Screens at or below the setting, or only slightly above it (1920×1200), keep their own mode.
+
+Keep 1080p on a Raspberry Pi: a 4K screen means four times as many pixels to draw, and animated pages stutter. Choose 4K only on a faster computer.
 
 ## Configuration
 
@@ -188,6 +190,7 @@ orbit-control/
 ├── settings.example.json     # Example config
 ├── lib/
 │   ├── cdp.js                # Chrome DevTools Protocol client
+│   ├── display.js            # Caps the output mode at the panel's resolution (wlr-randr)
 │   ├── hotkey.js             # evdev listener for Ctrl+Alt+A (kiosk ↔ admin toggle)
 │   ├── system.js             # System commands (cross-platform)
 │   ├── update.js             # Git-based self-update

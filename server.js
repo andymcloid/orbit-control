@@ -10,6 +10,7 @@ const wifi = require('./lib/wifi');
 const audio = require('./lib/audio');
 const cdp = require('./lib/cdp');
 const hotkey = require('./lib/hotkey');
+const display = require('./lib/display');
 const { createAuth } = require('./lib/auth');
 
 const SETTINGS_PATH = path.join(__dirname, 'settings.json');
@@ -798,6 +799,7 @@ setInterval(pushStatusUpdates, STATUS_PUSH_INTERVAL_MS);
 server.listen(PORT, () => {
   console.log(`OrbitControl running on http://0.0.0.0:${PORT}`);
   cdp.connect();
+  display.start(() => readSettings().resolution);
   hotkey.start(() => {
     toggleAdminPanel().catch((err) =>
       console.warn('[hotkey] toggle failed:', err.message)

@@ -116,6 +116,8 @@
       <div class="panel-label">Display Resolution</div>
       <div class="display-row">
         <select id="display-preset">
+          <option value="3840x2160">3840 × 2160 (4K)</option>
+          <option value="2560x1440">2560 × 1440 (1440p)</option>
           <option value="1920x1080">1920 × 1080 (1080p)</option>
           <option value="1280x720">1280 × 720 (720p)</option>
           <option value="1024x768">1024 × 768</option>
@@ -130,7 +132,7 @@
         <span class="display-x">×</span>
         <input type="number" id="display-h" placeholder="H" min="240" max="4320">
       </div>
-      <div class="display-hint" id="display-hint">Applies on kiosk restart.</div>
+      <div class="display-hint" id="display-hint">Highest resolution sent to the screen. 4K is too heavy for a Raspberry Pi. Applies on kiosk restart.</div>
     </div>
 
     <div class="panel-section">

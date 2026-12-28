@@ -25,8 +25,9 @@ fi
 # pipewire/pipewire-pulse/wireplumber: audio-output switching (lib/audio.js).
 #   Pi OS Lite has no sound server; chromium is a pulse client and follows
 #   the PipeWire default sink once these are installed (needs one reboot).
+# wlr-randr: caps the output mode at the panel's resolution (lib/display.js).
 # fonts-noto*: emoji/CJK glyphs on dashboards (tofu boxes otherwise).
-PACKAGES=(chromium labwc network-manager curl
+PACKAGES=(chromium labwc wlr-randr network-manager curl
           pipewire pipewire-pulse wireplumber
           fonts-noto fonts-noto-color-emoji fonts-noto-extra)
 

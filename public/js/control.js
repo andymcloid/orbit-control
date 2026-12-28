@@ -664,7 +664,7 @@
   });
 
   // -- Display resolution --
-  const PRESET_VALUES = ['1920x1080', '1280x720', '1024x768', '960x640', '800x600'];
+  const PRESET_VALUES = ['3840x2160', '2560x1440', '1920x1080', '1280x720', '1024x768', '960x640', '800x600'];
 
   function setDisplaySelectFromSettings(s) {
     if (!s || !s.resolution) return;
